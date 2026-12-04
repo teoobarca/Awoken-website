@@ -22,7 +22,9 @@ export default {
       ETag: `"${etag}"`,
       'Cache-Control': 'public, max-age=0, must-revalidate',
     })
-    if (request.headers.get('If-None-Match') === `"${etag}"`) {
+    // Cloudflare's compression turns the tag weak (W/"..."); compare weakly.
+    const tags = (request.headers.get('If-None-Match') ?? '').split(',').map((t) => t.trim().replace(/^W\//, ''))
+    if (tags.includes(`"${etag}"`) || tags.includes('*')) {
       return new Response(null, { status: 304, headers })
     }
     if (request.method === 'HEAD') return new Response(null, { headers })
