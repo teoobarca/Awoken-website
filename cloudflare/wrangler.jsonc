@@ -1,12 +1,14 @@
 {
   // Awoken website on Cloudflare Workers Static Assets.
-  // Build: `pnpm run build` (vite build + split-large-assets). Deploy: `pnpm run deploy:cloudflare`.
+  // Build: `pnpm run build:cloudflare` (vite build + split-large-assets). Deploy: `pnpm run deploy:cloudflare`.
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "awoken-website",
   "main": "./worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Acts once the awoken CNAME in the hamper.dev zone is proxied (orange cloud).
+  "routes": [{ "pattern": "awoken.hamper.dev/*", "zone_name": "hamper.dev" }],
   "assets": {
     "directory": "../dist",
     "binding": "ASSETS",
