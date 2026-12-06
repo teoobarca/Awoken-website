@@ -7,8 +7,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  // Acts once the awoken CNAME in the hamper.dev zone is proxied (orange cloud).
-  "routes": [{ "pattern": "awoken.hamper.dev/*", "zone_name": "hamper.dev" }],
+  // Custom domain: Cloudflare owns the awoken record in the hamper.dev zone.
+  "routes": [{ "pattern": "awoken.hamper.dev", "custom_domain": true }],
   "assets": {
     "directory": "../dist",
     "binding": "ASSETS",
