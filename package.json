@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:cloudflare": "vite build && node cloudflare/split-large-assets.mjs",
+    "preview": "vite preview",
+    "preview:cloudflare": "pnpm run build:cloudflare && wrangler dev --config cloudflare/wrangler.jsonc",
+    "deploy:cloudflare": "wrangler deploy --config cloudflare/wrangler.jsonc"
   },
   "dependencies": {
     "vue": "^3.3.4",
@@ -13,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.4.0",
-    "vite": "^4.4.11"
+    "vite": "^4.4.11",
+    "wrangler": "4.170.0"
   }
 }
